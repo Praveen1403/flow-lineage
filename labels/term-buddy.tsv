@@ -1,0 +1,44 @@
+confidence	kind	source	target	column	file	where
+certain	app_table	kch_termbuddyadminpanel_fbe24	environmentvariablevalue		References/DataSources.json	Environment Variable Values
+certain	app_table	kch_termbuddyadminpanel_fbe24	environmentvariabledefinition		References/DataSources.json	Environment Variable Definitions
+certain	app_table	kch_termbuddyadminpanel_fbe24	kch_termbuddyprompt		References/DataSources.json	termbuddy-prompts
+certain	app_table	kch_termbuddyadminpanel_fbe24	kch_termbuddystatistics		References/DataSources.json	termbuddy-statistics
+certain	app_table	kch_termbuddyadminpanel_fbe24	canvasapp		References/DataSources.json	Canvas Apps
+certain	app_table	kch_termbuddyadminpanel_fbe24	environmentvariablevalue		Controls/1.json	App.Formulas
+certain	app_table	kch_termbuddyadminpanel_fbe24	kch_termbuddyprompt		Controls/1.json	App.Formulas
+certain	app_table	kch_termbuddyadminpanel_fbe24	kch_termbuddystatistics		Controls/1.json	App.Formulas
+certain	app_table	kch_termbuddyadminpanel_fbe24	canvasapp		Controls/1.json	App.Formulas
+certain	app_table	kch_termbuddyadminpanel_fbe24	kch_termbuddystatistics		Controls/27.json	Analytics/Analytcs Main Container/Analytcs Prompt Container/Analytcs screen - Main part/Analytics screen - Charts container/Analytics screen - Chart container/Analytics screen - Chart.Image
+certain	app_table	kch_termbuddyadminpanel_fbe24	kch_termbuddystatistics		Controls/27.json	Analytics/Analytcs Main Container/Analytcs Prompt Container/Analytcs screen - Main part/Analytics screen - Charts container/Analytics screen - Histogram container/Analytics screen - Histogram.Image
+certain	app_table	kch_termbuddyadminpanel_fbe24	kch_termbuddyprompt		Controls/11.json	Prompt refinement/Instruction Main Container/Instruction Prompt Container/Instruction screen - Main part/Instruction screen - Button container/Instruction screen - Update prompt button.OnSelect
+certain	app_table	kch_termbuddyadminpanel_fbe24	environmentvariablevalue		Controls/76.json	Settings/Settings Main Container/Settings Prompt Container/Settings screen - Main part/Settings screen - Container/Settings screen - Container for form/Settings screen - Save button.OnSelect
+possible	app_column	kch_termbuddyadminpanel_fbe24	environmentvariablevalue	value	Controls/1.json	App.Formulas
+possible	app_column	kch_termbuddyadminpanel_fbe24	environmentvariablevalue	environmentvariabledefinitionid	Controls/1.json	App.Formulas
+possible	app_column	kch_termbuddyadminpanel_fbe24	environmentvariabledefinition	schemaname	Controls/1.json	App.Formulas
+possible	app_column	kch_termbuddyadminpanel_fbe24	environmentvariablevalue	value	Controls/76.json	Settings/Settings Main Container/Settings Prompt Container/Settings screen - Main part/Settings screen - Container/Settings screen - Container for form/Settings screen - Save button.OnSelect
+possible	app_column	kch_termbuddyadminpanel_fbe24	environmentvariablevalue	environmentvariabledefinitionid	Controls/76.json	Settings/Settings Main Container/Settings Prompt Container/Settings screen - Main part/Settings screen - Container/Settings screen - Container for form/Settings screen - Save button.OnSelect
+possible	app_column	kch_termbuddyadminpanel_fbe24	environmentvariabledefinition	schemaname	Controls/76.json	Settings/Settings Main Container/Settings Prompt Container/Settings screen - Main part/Settings screen - Container/Settings screen - Container for form/Settings screen - Save button.OnSelect
+possible	app_column	kch_termbuddyadminpanel_fbe24	canvasapp	appopenuri	Controls/1.json	App.Formulas
+possible	app_column	kch_termbuddyadminpanel_fbe24	kch_termbuddyprompt	kch_userprompt	Controls/1.json	App.Formulas
+possible	app_column	kch_termbuddyadminpanel_fbe24	kch_termbuddyprompt	kch_userprompt	Controls/11.json	Prompt refinement/Instruction Main Container/Instruction Prompt Container/Instruction screen - Main part/Instruction screen - Button container/Instruction screen - Update prompt button.OnSelect
+possible	app_column	kch_termbuddyadminpanel_fbe24	kch_termbuddystatistics	kch_conversation_id	Controls/1.json	App.Formulas
+possible	app_column	kch_termbuddyadminpanel_fbe24	kch_termbuddystatistics	kch_createddatetime	Controls/1.json	App.Formulas
+possible	app_column	kch_termbuddyadminpanel_fbe24	kch_termbuddystatistics	kch_action	Controls/1.json	App.Formulas
+possible	app_column	kch_termbuddyadminpanel_fbe24	kch_termbuddystatistics	kch_term	Controls/1.json	App.Formulas
+possible	app_column	kch_termbuddyadminpanel_fbe24	kch_termbuddystatistics	kch_createddatetime	Controls/27.json	Analytics/Analytcs Main Container/Analytcs Prompt Container/Analytcs screen - Main part/Analytics screen - Charts container/Analytics screen - Chart container/Analytics screen - Chart.Image
+possible	app_column	kch_termbuddyadminpanel_fbe24	kch_termbuddystatistics	kch_action	Controls/27.json	Analytics/Analytcs Main Container/Analytcs Prompt Container/Analytcs screen - Main part/Analytics screen - Charts container/Analytics screen - Chart container/Analytics screen - Chart.Image
+possible	app_column	kch_termbuddyadminpanel_fbe24	kch_termbuddystatistics	kch_createddatetime	Controls/27.json	Analytics/Analytcs Main Container/Analytcs Prompt Container/Analytcs screen - Main part/Analytics screen - Charts container/Analytics screen - Histogram container/Analytics screen - Histogram.Image
+possible	app_column	kch_termbuddyadminpanel_fbe24	kch_termbuddystatistics	kch_action	Controls/27.json	Analytics/Analytcs Main Container/Analytcs Prompt Container/Analytcs screen - Main part/Analytics screen - Charts container/Analytics screen - Histogram container/Analytics screen - Histogram.Image
+possible	app_column	kch_termbuddyadminpanel_fbe24	kch_termbuddystatistics	kch_term	Controls/27.json	Analytics/Analytcs Main Container/Analytcs Prompt Container/Analytcs screen - Main part/Analytics screen - Charts container/Analytics screen - Histogram container/Analytics screen - Histogram.Image
+certain	flow_table	Workflows/get-user-prompt-D0342A48-E8EE-EF11-BE21-000D3A5A6D80.json	kch_termbuddyprompt		Workflows/get-user-prompt-D0342A48-E8EE-EF11-BE21-000D3A5A6D80.json	List_rows inputs/parameters/entityName
+certain	flow_table	Workflows/get-user-prompt-D0342A48-E8EE-EF11-BE21-000D3A5A6D80.json	kch_termbuddyprompt		Workflows/get-user-prompt-D0342A48-E8EE-EF11-BE21-000D3A5A6D80.json	Get_a_row_by_ID inputs/parameters/entityName
+certain	flow_column	Workflows/get-user-prompt-D0342A48-E8EE-EF11-BE21-000D3A5A6D80.json	kch_termbuddyprompt	kch_userprompt	Workflows/get-user-prompt-D0342A48-E8EE-EF11-BE21-000D3A5A6D80.json	List_rows inputs/parameters/$filter
+certain	flow_column	Workflows/get-user-prompt-D0342A48-E8EE-EF11-BE21-000D3A5A6D80.json	kch_termbuddyprompt	kch_termbuddypromptid	Workflows/get-user-prompt-D0342A48-E8EE-EF11-BE21-000D3A5A6D80.json	Get_a_row_by_ID inputs/parameters/recordId
+certain	flow_column	Workflows/get-user-prompt-D0342A48-E8EE-EF11-BE21-000D3A5A6D80.json	kch_termbuddyprompt	kch_userprompt	Workflows/get-user-prompt-D0342A48-E8EE-EF11-BE21-000D3A5A6D80.json	Set_variable inputs/value
+certain	flow_table	Workflows/log-telemetry-1098292B-67F0-EF11-BE21-6045BD05AE4F.json	kch_termbuddystatistics		Workflows/log-telemetry-1098292B-67F0-EF11-BE21-6045BD05AE4F.json	Add_a_new_row inputs/parameters/entityName
+certain	flow_table	Workflows/log-telemetry-1098292B-67F0-EF11-BE21-6045BD05AE4F.json	kch_termbuddystatistics		Workflows/log-telemetry-1098292B-67F0-EF11-BE21-6045BD05AE4F.json	Update_a_row inputs/parameters/entityName
+certain	flow_column	Workflows/log-telemetry-1098292B-67F0-EF11-BE21-6045BD05AE4F.json	kch_termbuddystatistics	kch_action	Workflows/log-telemetry-1098292B-67F0-EF11-BE21-6045BD05AE4F.json	Add_a_new_row inputs/parameters/item/kch_action
+certain	flow_column	Workflows/log-telemetry-1098292B-67F0-EF11-BE21-6045BD05AE4F.json	kch_termbuddystatistics	kch_conversation_id	Workflows/log-telemetry-1098292B-67F0-EF11-BE21-6045BD05AE4F.json	Add_a_new_row inputs/parameters/item/kch_conversation_id
+certain	flow_column	Workflows/log-telemetry-1098292B-67F0-EF11-BE21-6045BD05AE4F.json	kch_termbuddystatistics	kch_term	Workflows/log-telemetry-1098292B-67F0-EF11-BE21-6045BD05AE4F.json	Add_a_new_row inputs/parameters/item/kch_term
+certain	flow_column	Workflows/log-telemetry-1098292B-67F0-EF11-BE21-6045BD05AE4F.json	kch_termbuddystatistics	kch_quizresult	Workflows/log-telemetry-1098292B-67F0-EF11-BE21-6045BD05AE4F.json	Update_a_row inputs/parameters/item/kch_quizresult
+certain	flow_column	Workflows/log-telemetry-1098292B-67F0-EF11-BE21-6045BD05AE4F.json	kch_termbuddystatistics	kch_termbuddystatisticsid	Workflows/log-telemetry-1098292B-67F0-EF11-BE21-6045BD05AE4F.json	Respond_to_Copilot inputs/body/pf_new_row_id

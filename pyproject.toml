@@ -1,0 +1,19 @@
+[project]
+name = "flowlineage"
+version = "0.1.0"
+description = "Open-source tool that reads Microsoft Power Platform exports."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "openlineage-python==1.56.0",
+]
+
+[project.scripts]
+flowlineage = "flowlineage.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "flowlineage"
+module-root = ""

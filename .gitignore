@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.DS_Store
+# Third-party sample files: download them as README.md describes, do not publish them
+samples/pnp/
+# Exported events: may describe private or sample solutions
+*.jsonl
+# Working notes, kept local
+/PLAN.md
+/CLAUDE.md
+/progress.md

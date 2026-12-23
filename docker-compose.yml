@@ -1,0 +1,41 @@
+# Marquez viewer for local use only: every port is bound to 127.0.0.1.
+# 5000 (Marquez default), 7000 and 11434 are often taken.
+name: flow-lineage-marquez
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      # A throwaway local database, not reachable from outside the compose network.
+      POSTGRES_USER: marquez
+      POSTGRES_PASSWORD: marquez
+      POSTGRES_DB: marquez
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "marquez"]
+      interval: 2s
+      retries: 30
+
+  api:
+    image: marquezproject/marquez:0.50.0
+    environment:
+      MARQUEZ_PORT: 5000
+      MARQUEZ_ADMIN_PORT: 5001
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      SEARCH_ENABLED: "false"
+    ports:
+      - "127.0.0.1:5050:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    image: marquezproject/marquez-web:0.50.0
+    environment:
+      MARQUEZ_HOST: api
+      MARQUEZ_PORT: 5000
+      WEB_PORT: 3000
+    ports:
+      - "127.0.0.1:3050:3000"
+    depends_on:
+      - api

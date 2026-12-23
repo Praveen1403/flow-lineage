@@ -1,0 +1,93 @@
+confidence	kind	source	target	column	file	where
+certain	app_table	csa_incedentreporting_0a14a	csa_csincident		References/DataSources.json	Incidents
+certain	app_table	csa_incedentreporting_0a14a	systemuser		References/DataSources.json	Employees
+certain	app_sharepoint	csa_incedentreporting_0a14a	https://tenant.sharepoint.com/sites/IncidentReporting/29056b9b-b5e3-4076-b6e4-e64b0467c85e		References/DataSources.json	Incident Images
+certain	app_table	csa_incedentreporting_0a14a	csa_csincident		Controls/9.json	ReportIncident/frm_incident.DataSource
+certain	app_table	csa_incedentreporting_0a14a	csa_csincident		Controls/60.json	MyIncidents/gal_myincidents.Items
+certain	app_table	csa_incedentreporting_0a14a	csa_csincident		Controls/9.json	ReportIncident/btn_delincident.OnSelect
+certain	app_column	csa_incedentreporting_0a14a	csa_csincident	subject	Controls/9.json	ReportIncident/frm_incident/Subject_DataCard2.DataField
+certain	app_table	csa_incedentreporting_0a14a	csa_csincident		Controls/9.json	ReportIncident/frm_incident/Subject_DataCard2.DisplayName
+possible	app_column	csa_incedentreporting_0a14a	csa_csincident	subject	Controls/9.json	ReportIncident/frm_incident/Subject_DataCard2.DisplayName
+possible	app_column	csa_incedentreporting_0a14a	csa_csincident	subject	Controls/9.json	ReportIncident/frm_incident/Subject_DataCard2.Default
+certain	app_table	csa_incedentreporting_0a14a	csa_csincident		Controls/9.json	ReportIncident/frm_incident/Subject_DataCard2.MaxLength
+possible	app_column	csa_incedentreporting_0a14a	csa_csincident	subject	Controls/9.json	ReportIncident/frm_incident/Subject_DataCard2.MaxLength
+certain	app_column	csa_incedentreporting_0a14a	csa_csincident	description	Controls/9.json	ReportIncident/frm_incident/Description_DataCard1.DataField
+certain	app_table	csa_incedentreporting_0a14a	csa_csincident		Controls/9.json	ReportIncident/frm_incident/Description_DataCard1.DisplayName
+possible	app_column	csa_incedentreporting_0a14a	csa_csincident	description	Controls/9.json	ReportIncident/frm_incident/Description_DataCard1.DisplayName
+possible	app_column	csa_incedentreporting_0a14a	csa_csincident	description	Controls/9.json	ReportIncident/frm_incident/Description_DataCard1.Default
+certain	app_column	csa_incedentreporting_0a14a	csa_csincident	csa_location	Controls/9.json	ReportIncident/frm_incident/Location_DataCard1.DataField
+certain	app_table	csa_incedentreporting_0a14a	csa_csincident		Controls/9.json	ReportIncident/frm_incident/Location_DataCard1.DisplayName
+possible	app_column	csa_incedentreporting_0a14a	csa_csincident	csa_location	Controls/9.json	ReportIncident/frm_incident/Location_DataCard1.DisplayName
+possible	app_column	csa_incedentreporting_0a14a	csa_csincident	csa_location	Controls/9.json	ReportIncident/frm_incident/Location_DataCard1.Default
+certain	app_table	csa_incedentreporting_0a14a	csa_csincident		Controls/9.json	ReportIncident/frm_incident/Location_DataCard1.MaxLength
+possible	app_column	csa_incedentreporting_0a14a	csa_csincident	csa_location	Controls/9.json	ReportIncident/frm_incident/Location_DataCard1.MaxLength
+certain	app_column	csa_incedentreporting_0a14a	csa_csincident	prioritycode	Controls/9.json	ReportIncident/frm_incident/Priority_DataCard1.DataField
+certain	app_table	csa_incedentreporting_0a14a	csa_csincident		Controls/9.json	ReportIncident/frm_incident/Priority_DataCard1.DisplayName
+possible	app_column	csa_incedentreporting_0a14a	csa_csincident	prioritycode	Controls/9.json	ReportIncident/frm_incident/Priority_DataCard1.DisplayName
+possible	app_column	csa_incedentreporting_0a14a	csa_csincident	prioritycode	Controls/9.json	ReportIncident/frm_incident/Priority_DataCard1.Default
+certain	app_column	csa_incedentreporting_0a14a	csa_csincident	csa_date	Controls/9.json	ReportIncident/frm_incident/Date_DataCard1.DataField
+certain	app_table	csa_incedentreporting_0a14a	csa_csincident		Controls/9.json	ReportIncident/frm_incident/Date_DataCard1.DisplayName
+possible	app_column	csa_incedentreporting_0a14a	csa_csincident	csa_date	Controls/9.json	ReportIncident/frm_incident/Date_DataCard1.DisplayName
+possible	app_column	csa_incedentreporting_0a14a	csa_csincident	csa_date	Controls/9.json	ReportIncident/frm_incident/Date_DataCard1.Default
+certain	app_column	csa_incedentreporting_0a14a	csa_csincident	csa_incidenttype	Controls/9.json	ReportIncident/frm_incident/Incident Type_DataCard1.DataField
+certain	app_table	csa_incedentreporting_0a14a	csa_csincident		Controls/9.json	ReportIncident/frm_incident/Incident Type_DataCard1.DisplayName
+possible	app_column	csa_incedentreporting_0a14a	csa_csincident	csa_incidenttype	Controls/9.json	ReportIncident/frm_incident/Incident Type_DataCard1.DisplayName
+possible	app_column	csa_incedentreporting_0a14a	csa_csincident	csa_incidenttype	Controls/9.json	ReportIncident/frm_incident/Incident Type_DataCard1.Default
+possible	app_column	csa_incedentreporting_0a14a	csa_csincident	prioritycode	Controls/9.json	ReportIncident/frm_incident/Priority_DataCard1/DataCardValue12.Items
+possible	app_column	csa_incedentreporting_0a14a	csa_csincident	prioritycode	Controls/9.json	ReportIncident/frm_incident/Priority_DataCard1/DataCardValue12.DefaultSelectedItems
+possible	app_column	csa_incedentreporting_0a14a	csa_csincident	csa_incidenttype	Controls/9.json	ReportIncident/frm_incident/Incident Type_DataCard1/DataCardValue13.Items
+possible	app_column	csa_incedentreporting_0a14a	csa_csincident	statuscode	Controls/60.json	MyIncidents/drp_incidentfilter.Items
+possible	app_column	csa_incedentreporting_0a14a	csa_csincident	createdby	Controls/60.json	MyIncidents/gal_myincidents.Items
+possible	app_column	csa_incedentreporting_0a14a	systemuser	internalemailaddress	Controls/60.json	MyIncidents/gal_myincidents.Items
+possible	app_column	csa_incedentreporting_0a14a	csa_csincident	statuscode	Controls/60.json	MyIncidents/gal_myincidents.Items
+possible	app_column	csa_incedentreporting_0a14a	csa_csincident	subject	Controls/60.json	MyIncidents/gal_myincidents.Items
+possible	app_column	csa_incedentreporting_0a14a	csa_csincident	prioritycode	Controls/60.json	MyIncidents/gal_myincidents/Image3.Transparency
+possible	app_column	csa_incedentreporting_0a14a	csa_csincident	subject	Controls/60.json	MyIncidents/gal_myincidents/Title1.Text
+possible	app_column	csa_incedentreporting_0a14a	csa_csincident	createdon	Controls/60.json	MyIncidents/gal_myincidents/Subtitle1.Text
+certain	app_sharepoint	csa_incedentreporting_0a14a	https://tenant.sharepoint.com/sites/IncidentReporting/29056b9b-b5e3-4076-b6e4-e64b0467c85e		Controls/51.json	IncidentImages.OnVisible
+possible	app_column	csa_incedentreporting_0a14a	https://tenant.sharepoint.com/sites/IncidentReporting/29056b9b-b5e3-4076-b6e4-e64b0467c85e	Title	Controls/51.json	IncidentImages.OnVisible
+possible	app_column	csa_incedentreporting_0a14a	csa_csincident	activityid	Controls/51.json	IncidentImages.OnVisible
+certain	app_sharepoint	csa_incedentreporting_0a14a	https://tenant.sharepoint.com/sites/IncidentReporting/29056b9b-b5e3-4076-b6e4-e64b0467c85e		Controls/51.json	IncidentImages/gal_incidentimages.Items
+possible	app_column	csa_incedentreporting_0a14a	https://tenant.sharepoint.com/sites/IncidentReporting/29056b9b-b5e3-4076-b6e4-e64b0467c85e	Title	Controls/51.json	IncidentImages/gal_incidentimages.Items
+possible	app_column	csa_incedentreporting_0a14a	csa_csincident	activityid	Controls/51.json	IncidentImages/gal_incidentimages.Items
+certain	app_sharepoint	csa_incedentreporting_0a14a	https://tenant.sharepoint.com/sites/IncidentReporting/29056b9b-b5e3-4076-b6e4-e64b0467c85e		Controls/75.json	UploadImages/frm_images.Item
+possible	app_column	csa_incedentreporting_0a14a	https://tenant.sharepoint.com/sites/IncidentReporting/29056b9b-b5e3-4076-b6e4-e64b0467c85e	Title	Controls/75.json	UploadImages/frm_images.Item
+possible	app_column	csa_incedentreporting_0a14a	csa_csincident	activityid	Controls/75.json	UploadImages/frm_images.Item
+possible	app_column	csa_incedentreporting_0a14a	https://tenant.sharepoint.com/sites/IncidentReporting/29056b9b-b5e3-4076-b6e4-e64b0467c85e	{Attachments}	Controls/51.json	IncidentImages/gal_incidentimages.Items
+possible	app_column	csa_incedentreporting_0a14a	csa_csincident	activityid	Controls/75.json	UploadImages/frm_images/Title_DataCard1/DataCardValue1.Default
+certain	app_sharepoint	csa_incedentreporting_0a14a	https://tenant.sharepoint.com/sites/IncidentReporting/29056b9b-b5e3-4076-b6e4-e64b0467c85e		Controls/75.json	UploadImages/frm_images.DataSource
+certain	app_column	csa_incedentreporting_0a14a	https://tenant.sharepoint.com/sites/IncidentReporting/29056b9b-b5e3-4076-b6e4-e64b0467c85e	Title	Controls/75.json	UploadImages/frm_images/Title_DataCard1.DataField
+certain	app_sharepoint	csa_incedentreporting_0a14a	https://tenant.sharepoint.com/sites/IncidentReporting/29056b9b-b5e3-4076-b6e4-e64b0467c85e		Controls/75.json	UploadImages/frm_images/Title_DataCard1.DisplayName
+possible	app_column	csa_incedentreporting_0a14a	https://tenant.sharepoint.com/sites/IncidentReporting/29056b9b-b5e3-4076-b6e4-e64b0467c85e	Title	Controls/75.json	UploadImages/frm_images/Title_DataCard1.DisplayName
+possible	app_column	csa_incedentreporting_0a14a	https://tenant.sharepoint.com/sites/IncidentReporting/29056b9b-b5e3-4076-b6e4-e64b0467c85e	Title	Controls/75.json	UploadImages/frm_images/Title_DataCard1.Default
+certain	app_column	csa_incedentreporting_0a14a	https://tenant.sharepoint.com/sites/IncidentReporting/29056b9b-b5e3-4076-b6e4-e64b0467c85e	{Attachments}	Controls/75.json	UploadImages/frm_images/Attachments_DataCard1.DataField
+certain	app_sharepoint	csa_incedentreporting_0a14a	https://tenant.sharepoint.com/sites/IncidentReporting/29056b9b-b5e3-4076-b6e4-e64b0467c85e		Controls/75.json	UploadImages/frm_images/Attachments_DataCard1.DisplayName
+possible	app_column	csa_incedentreporting_0a14a	https://tenant.sharepoint.com/sites/IncidentReporting/29056b9b-b5e3-4076-b6e4-e64b0467c85e	{Attachments}	Controls/75.json	UploadImages/frm_images/Attachments_DataCard1.DisplayName
+possible	app_column	csa_incedentreporting_0a14a	https://tenant.sharepoint.com/sites/IncidentReporting/29056b9b-b5e3-4076-b6e4-e64b0467c85e	{Attachments}	Controls/75.json	UploadImages/frm_images/Attachments_DataCard1.Default
+certain	app_sharepoint	csa_incedentreporting_0a14a	https://tenant.sharepoint.com/sites/IncidentReporting/29056b9b-b5e3-4076-b6e4-e64b0467c85e		Controls/75.json	UploadImages/frm_images/Title_DataCard1.MaxLength
+possible	app_column	csa_incedentreporting_0a14a	https://tenant.sharepoint.com/sites/IncidentReporting/29056b9b-b5e3-4076-b6e4-e64b0467c85e	Title	Controls/75.json	UploadImages/frm_images/Title_DataCard1.MaxLength
+certain	flow_table	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	csa_csincident		Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	When_a_row_is_added,_modified_or_deleted inputs/parameters/subscriptionRequest/entityname
+certain	flow_column	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	csa_csincident	csa_severity	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	Switch expression
+certain	flow_table	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	csa_csincident		Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	Update_Incident inputs/parameters/entityName
+certain	flow_column	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	csa_csincident	activityid	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	Update_Incident inputs/parameters/recordId
+certain	flow_column	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	csa_csincident	ownerid	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	Update_Incident inputs/parameters/item/ownerid_csa_csincident@odata.bind
+certain	flow_table	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	team		Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	Update_Incident inputs/parameters/item/ownerid_csa_csincident@odata.bind
+certain	flow_column	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	csa_csincident	subject	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	Send_an_email_(V2) inputs/parameters/emailMessage/Body
+certain	flow_column	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	csa_csincident	csa_date	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	Send_an_email_(V2) inputs/parameters/emailMessage/Body
+certain	flow_column	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	csa_csincident	csa_location	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	Send_an_email_(V2) inputs/parameters/emailMessage/Body
+certain	flow_table	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	csa_csincident		Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	Update_Incident_2 inputs/parameters/entityName
+certain	flow_column	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	csa_csincident	activityid	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	Update_Incident_2 inputs/parameters/recordId
+certain	flow_column	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	csa_csincident	ownerid	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	Update_Incident_2 inputs/parameters/item/ownerid_csa_csincident@odata.bind
+certain	flow_table	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	team		Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	Update_Incident_2 inputs/parameters/item/ownerid_csa_csincident@odata.bind
+certain	flow_column	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	csa_csincident	subject	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	Send_an_email_(V2)_2 inputs/parameters/emailMessage/Body
+certain	flow_column	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	csa_csincident	csa_date	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	Send_an_email_(V2)_2 inputs/parameters/emailMessage/Body
+certain	flow_column	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	csa_csincident	csa_location	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	Send_an_email_(V2)_2 inputs/parameters/emailMessage/Body
+certain	flow_table	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	csa_csincident		Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	Update_Incident_3 inputs/parameters/entityName
+certain	flow_column	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	csa_csincident	activityid	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	Update_Incident_3 inputs/parameters/recordId
+certain	flow_column	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	csa_csincident	ownerid	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	Update_Incident_3 inputs/parameters/item/ownerid_csa_csincident@odata.bind
+certain	flow_table	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	team		Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	Update_Incident_3 inputs/parameters/item/ownerid_csa_csincident@odata.bind
+certain	flow_column	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	csa_csincident	subject	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	Send_an_email_(V2)_3 inputs/parameters/emailMessage/Body
+certain	flow_column	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	csa_csincident	csa_date	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	Send_an_email_(V2)_3 inputs/parameters/emailMessage/Body
+certain	flow_column	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	csa_csincident	csa_location	Workflows/IncidentAssignment-6E5A9197-E359-EE11-BE6F-000D3A45ED19.json	Send_an_email_(V2)_3 inputs/parameters/emailMessage/Body
+certain	app_table	csa_incedentreporting_0a14a	csa_csincident		Controls/9.json	ReportIncident/btn_createincident.OnSelect
+certain	app_sharepoint	csa_incedentreporting_0a14a	https://tenant.sharepoint.com/sites/IncidentReporting/29056b9b-b5e3-4076-b6e4-e64b0467c85e		Controls/75.json	UploadImages/btn_submitimages.OnSelect

@@ -1,0 +1,9 @@
+confidence	kind	source	target	column	file	where
+certain	app_flow	acs_contososchool_60e52	Workflows/Sendnotifications-D39D3846-CAB6-ED11-83FE-000D3A9C5D17.json		References/DataSources.json	Sendnotifications
+certain	app_flow	acs_contososchool_60e52	Workflows/Sendnotifications-D39D3846-CAB6-ED11-83FE-000D3A9C5D17.json		Controls/12.json	Send Screen/btnSend.OnSelect
+certain	app_flow	acs_contososchool_60e52	Workflows/CreateTemplate-FA603440-CAB6-ED11-83FE-000D3A9C5D17.json		References/DataSources.json	CreateTemplate
+certain	app_flow	acs_contososchool_60e52	Workflows/CreateTemplate-FA603440-CAB6-ED11-83FE-000D3A9C5D17.json		Controls/3.json	Start Screen/btnStart.OnSelect
+certain	app_table	acs_contososchool_60e52	cr6fd_parents		References/DataSources.json	Parents
+certain	app_table	acs_contososchool_60e52	cr6fd_parents		Controls/12.json	Send Screen/btnSend.OnSelect
+possible	app_column	acs_contososchool_60e52	cr6fd_parents	cr6fd_email	Controls/12.json	Send Screen/btnSend.OnSelect
+possible	app_column	acs_contososchool_60e52	cr6fd_parents	cr6fd_phonenumber	Controls/12.json	Send Screen/btnSend.OnSelect
