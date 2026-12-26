@@ -1,10 +1,14 @@
 # Flow Lineage
 
+[![Tests](https://github.com/Praveen1403/flow-lineage/actions/workflows/test.yml/badge.svg)](https://github.com/Praveen1403/flow-lineage/actions/workflows/test.yml)
+
+**See which Power Apps screens and Power Automate flows use a Dataverse table or column, before you change it.**
+
 Change or remove a column in Dataverse, and you often find out which apps and cloud flows used it only when they break. Flow Lineage reads an exported solution `.zip` and lists the screens and flow actions that use a table or column, without opening Power Apps.
 
-Open-source tool that reads Microsoft Power Platform exports. It works offline on files: no Microsoft login, API or SDK.
+It is open source and works offline on files: no Microsoft login, API or SDK.
 
-## One real example
+## Example
 
 The question: what uses the `Location` column of the `Incidents` table in the public `incident-reporting` sample?
 
@@ -39,9 +43,21 @@ Not followed:
 
 One form field in the app and three emails in the flow use the column. `certain` means the export states the link. `possible` means a column name appears in an app formula, but the export does not tie it to this table. (`Incedent` is spelled that way in the sample.)
 
+## Requirements
+
+- [uv](https://docs.astral.sh/uv/getting-started/installation/), which installs Python 3.12 and the packages
+- `make` and `curl`
+- Docker with Compose, only for the optional graph view
+
+| System | Status |
+|---|---|
+| macOS | Developed and tested here |
+| Linux | The tests run on every push, except those that need the sample files |
+| Windows | Not tested. Use [WSL 2](https://learn.microsoft.com/windows/wsl/install) and clone the project into its own file system, not under `/mnt/c` |
+
 ## Quick start
 
-The commands need macOS, Linux or WSL (I have not tested WSL). You need [uv](https://docs.astral.sh/uv/getting-started/installation/), `curl` and `make`. Run every command from the project folder (the one with this file). uv gets Python 3.12 and the packages itself.
+Run every command from the project folder.
 
 ```sh
 uv sync
@@ -101,7 +117,7 @@ Lines starting with `warning:` say what the export could not tell, such as wheth
 
 Open `http://127.0.0.1:3050`, pick the namespace `powerplatform.IncidentReporting` and open a job. The chain goes from the app, through the table `csa_csincident`, to the flow. The app does not call the flow: it writes the table, and the flow starts from that table. `make marquez-down` stops Marquez and deletes its data.
 
-Three limits of Marquez 0.50.0:
+Known issues in Marquez 0.50.0:
 
 - It answers 500 to an empty `inputFacets` on these events, so the exporter leaves that key out.
 - Its jobs API shows empty inputs and outputs for these jobs. The lineage graph is right.
@@ -123,7 +139,7 @@ Measured with `make score` against hand-made labels for the four samples:
 
 No labelled link was missed, certain or possible.
 
-Read this before you trust the numbers:
+How to read these numbers:
 
 - **This is not an independent score.** The same author wrote the labels and the linker.
 - **One sample had a separate review.** The reviewer, also an AI model, wrote its own link list for `incident-reporting` before seeing the labels. It judged all 90 reported links right and found 2 missing: the two buttons that submit a form. Both are now in the linker and the labels, so the score above includes them.
