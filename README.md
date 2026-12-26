@@ -41,7 +41,7 @@ One form field in the app and three emails in the flow use the column. `certain`
 
 ## Quick start
 
-The commands need macOS, Linux or WSL. You need [uv](https://docs.astral.sh/uv/getting-started/installation/), `curl` and `make`. Run every command from the project folder (the one with this file). uv gets Python 3.12 and the packages itself.
+The commands need macOS, Linux or WSL (I have not tested WSL). You need [uv](https://docs.astral.sh/uv/getting-started/installation/), `curl` and `make`. Run every command from the project folder (the one with this file). uv gets Python 3.12 and the packages itself.
 
 ```sh
 uv sync
