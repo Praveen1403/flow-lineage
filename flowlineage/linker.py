@@ -1,14 +1,15 @@
-"""Find links between the apps, flows, tables and SharePoint lists of one solution.
+"""Find links between the apps, flows, scripts, tables and SharePoint lists of one solution.
 
 Pure functions over what reader.read_solution returns. A link is a flat dict:
-    confidence  "certain": the export states it. "possible": a column name in an app formula.
+    confidence  "certain": the export states it. "possible": a name in an app formula or a script.
     kind        app_flow, app_table, app_sharepoint, app_column,
-                flow_table, flow_sharepoint, flow_column
-    source      app name, or flow file
+                flow_table, flow_sharepoint, flow_column, script_table, script_column
+    source      app name, or flow or script file
     target      flow file, table logical name, or SharePoint "<site>/<list>" (or only "<site>")
     column      logical column name for the *_column kinds, else ""
     file        file the link was found in (for apps, inside the .msapp)
-    where       data source name, "<control path>.<property>" or "<action> <path in the action>"
+    where       data source name, "<control path>.<property>", "<action> <path in the action>"
+                or "lines <numbers>"
 
 What is not followed is listed in impact.NOT_FOLLOWED, which every impact answer prints.
 """
@@ -51,6 +52,10 @@ _ODATA_WORDS = {"eq", "ne", "gt", "ge", "lt", "le", "and", "or", "not", "in", "n
 _ODATA_VALUE = re.compile(r"\b[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b|'[^']*+(?:''[^']*+)*+'", re.I)
 # What the trigger adds to the row it returns.
 _NOT_COLUMNS = {"sdkmessage", "iteminternalid", "rowversion"}
+# Names in a script: any word with "_", but an ordinary word such as name only in quotes or in an OData query.
+_SCRIPT_NAMES = re.compile(
+    r"""\$(?:select|filter|orderby|expand)=[^&"`\n]*+|["'`]\w++\\?["'`]|(?<!\w)\w*_\w*""")
+_MAX_LINES = 10  # line numbers listed for one name in one script
 
 
 def find_links(solution: dict) -> dict:
@@ -68,6 +73,8 @@ def find_links(solution: dict) -> dict:
         _app_links(app, sources, add)
     for flow in solution["flows"]:
         _flow_links(flow, solution, tables, add, warnings)
+    for script in solution["scripts"]:
+        _script_links(script, tables, add)
     names = ("kind", "source", "target", "column", "file", "where")
     return {"links": [{"confidence": c, **dict(zip(names, key))} for key, c in links.items()],
             "warnings": list(dict.fromkeys(warnings))}
@@ -625,3 +632,30 @@ def _parameter_columns(action, parameters, table, tables, base, column, table_na
                 warn(action, f"{key} goes through a lookup or a list of names, those columns are not linked")
         else:
             warn(action, f"parameter {key!r} is not supported, any column or table it names is not linked")
+
+
+# --- Scripts ------------------------------------------------------------------------------
+
+def _script_links(script: dict, tables: dict, add) -> None:
+    """Known names in the text, comments included. All "possible": a script does not say which table a column is in."""
+    file, text = script["file"], script["text"]
+    found, line, position = {}, 1, 0  # lower-case name -> line numbers
+    for match in _SCRIPT_NAMES.finditer(text):
+        line += text.count("\n", position, match.start())
+        position = match.start()
+        for name in re.findall(r"\w+", match[0]):
+            lines = found.setdefault(_logical(name), [])
+            if lines[-1:] != [line] and len(lines) <= _MAX_LINES:
+                lines.append(line if len(lines) < _MAX_LINES else "more")
+
+    def link(kind, table, name, column=""):
+        lines = found[name]
+        add("possible", kind, file, table, file, f"line{'s' * (len(lines) > 1)} {', '.join(map(str, lines))}", column)
+
+    for name in found:
+        table = tables["sets"].get(name, name)
+        if table in tables["names"]:
+            link("script_table", table, name)
+    for table, columns in tables["columns"].items():
+        for name in sorted(found.keys() & columns, key=lambda n: (found[n][0], n)):
+            link("script_column", table, name, name)

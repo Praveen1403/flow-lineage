@@ -31,7 +31,7 @@ def app_links(formulas, sources=(ORDERS, CUSTOMERS)):
     app = {"name": "app", "file": "app.msapp", "data_sources": list(sources), "formulas": [
         {"file": "1.json", "control": k.rpartition(".")[0], "property": k.rpartition(".")[2], "formula": v}
         for k, v in formulas.items()]}
-    found = find_links({"apps": [app], "flows": [], "tables": [], "environment_variables": []})
+    found = find_links({"apps": [app], "flows": [], "tables": [], "scripts": [], "environment_variables": []})
     return {(x["confidence"], x["target"], x["column"], x["where"]) for x in found["links"] if x["file"] == "1.json"}
 
 
@@ -40,7 +40,7 @@ def flow_links(actions, triggers=None, parameters=None, variables=()):
             "definition": {"triggers": triggers or {}, "actions": actions, "parameters": parameters or {}}}
     table = {"name": "x_order", "entity_set_name": "x_orders",
              "columns": [{"name": n} for n in ("x_total", "x_note", "ownerid")]}
-    found = find_links({"apps": [], "flows": [flow], "tables": [table], "environment_variables": list(variables)})
+    found = find_links({"apps": [], "flows": [flow], "tables": [table], "scripts": [], "environment_variables": list(variables)})
     return {(x["confidence"], x["target"], x["column"], x["where"]) for x in found["links"]}, found["warnings"]
 
 
@@ -87,7 +87,7 @@ class AppTest(unittest.TestCase):
 
     def test_unsupported_source_warns(self):
         app = {"name": "a", "file": "a", "formulas": [], "data_sources": [{"Name": "Q", "Type": "SqlThing"}]}
-        found = find_links({"apps": [app], "flows": [], "tables": [], "environment_variables": []})
+        found = find_links({"apps": [app], "flows": [], "tables": [], "scripts": [], "environment_variables": []})
         self.assertEqual((found["links"], len(found["warnings"])), ([], 1))
 
 

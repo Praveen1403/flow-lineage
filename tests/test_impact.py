@@ -30,7 +30,7 @@ def table(name, shown, *columns):
 
 
 class ImpactTest(unittest.TestCase):
-    SOLUTION = {"apps": [], "flows": [], "environment_variables": [], "tables": [
+    SOLUTION = {"apps": [], "flows": [], "scripts": [], "environment_variables": [], "tables": [
         table("x_a", "Order", ("x_state", "Status"), ("x_reason", "Status")),
         table("x_b", "Order")]}
 
@@ -79,7 +79,7 @@ class SecretTest(unittest.TestCase):
             "triggers": {}, "parameters": parameters, "actions": {
                 key: action("shared_commondataserviceforapps", "GetItem", entityName=f"@parameters('{key}')")
                 for key in parameters}}}
-        found = find_links({"apps": [], "flows": [flow], "tables": [], "environment_variables": [
+        found = find_links({"apps": [], "flows": [flow], "tables": [], "scripts": [], "environment_variables": [
             {"name": "s", "type": "100000005", "value": hidden}]})
         self.assertEqual(found["links"], [])
         self.assertNotIn(hidden, str(found))

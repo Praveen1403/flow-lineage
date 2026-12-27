@@ -1,4 +1,5 @@
 import argparse
+import io
 import os
 import sys
 
@@ -17,7 +18,7 @@ def _safe(text: str) -> str:
 
 def inventory(solution: dict) -> None:
     print(f"Solution: {_safe(solution['name'])}")
-    for kind in ("apps", "flows", "tables"):
+    for kind in ("apps", "flows", "scripts", "tables"):
         print(f"\n{kind.title()}: {len(solution[kind])}")
         for item in solution[kind]:
             label = item.get("display_name", item["name"])
@@ -49,10 +50,13 @@ def export(solution: dict, path: str, output: str) -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        if isinstance(stream, io.TextIOWrapper):  # Windows saves output as cp1252, which cannot hold every name
+            stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     parser = argparse.ArgumentParser(prog="flowlineage")
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("inventory", help="list apps, flows and tables").add_argument("solution")
-    commands.add_parser("links", help="list what each app and flow uses").add_argument("solution")
+    commands.add_parser("inventory", help="list apps, flows, scripts and tables").add_argument("solution")
+    commands.add_parser("links", help="list what each app, flow and script uses").add_argument("solution")
     command = commands.add_parser("impact", help="show what a table or column change would break")
     command.add_argument("solution")
     command.add_argument("target", help="<table>[.<column>], logical or display names")

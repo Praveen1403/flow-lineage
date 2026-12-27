@@ -14,7 +14,7 @@ def events(formulas=(), actions=None):
     flow = {"id": "1", "name": "flow", "file": "f.json", "connection_references": {},
             "definition": {"triggers": {}, "actions": actions or {}}}
     built, warnings = build_events({"name": "s", "apps": [app], "flows": [flow], "tables": [],
-                                    "environment_variables": [], "warnings": []})
+                                    "scripts": [], "environment_variables": [], "warnings": []})
     return {e["job"]["name"]: e for e in (json.loads(Serde.to_json(x)) for x in built)}, warnings
 
 
@@ -50,7 +50,7 @@ class DirectionTest(unittest.TestCase):
         app = {"name": "a", "file": "a", "formulas": [{"file": "1", "control": "S", "property": "Items",
                "formula": "Filter(Orders, Customers.City = 1)"}], "data_sources": [ORDERS]}
         built, _ = build_events({"name": "s", "apps": [app], "flows": [], "tables": [],
-                                 "environment_variables": [], "warnings": []})
+                                 "scripts": [], "environment_variables": [], "warnings": []})
         self.assertEqual([d.name for d in built[0].inputs], ["x_order"])
 
 

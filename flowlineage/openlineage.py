@@ -1,4 +1,4 @@
-"""Turn links into design-time OpenLineage events: one JobEvent per app and per flow.
+"""Turn links into design-time OpenLineage events: one JobEvent per app, flow and script.
 
 Only `certain` links become inputs and outputs, so a viewer never draws a guess. Every link,
 `possible` ones included, is listed with its confidence in the job facet "flowlineage_links".
@@ -98,7 +98,8 @@ def build_events(solution: dict) -> tuple[list[JobEvent], list[str]]:
     now = datetime.now(timezone.utc).isoformat()
 
     jobs = {}  # link source -> (job name, job type)
-    for kind, items in (("CANVAS_APP", solution["apps"]), ("CLOUD_FLOW", solution["flows"])):
+    for kind, items in (("CANVAS_APP", solution["apps"]), ("CLOUD_FLOW", solution["flows"]),
+                        ("SCRIPT", solution["scripts"])):
         for item in items:
             key = item["name"] if kind == "CANVAS_APP" else item["file"]
             name = item["name"]

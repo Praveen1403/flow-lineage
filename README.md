@@ -2,9 +2,9 @@
 
 [![Tests](https://github.com/Praveen1403/flow-lineage/actions/workflows/test.yml/badge.svg)](https://github.com/Praveen1403/flow-lineage/actions/workflows/test.yml)
 
-**See which Power Apps screens and Power Automate flows use a Dataverse table or column, before you change it.**
+**See which Power Apps screens, Power Automate flows and form scripts use a Dataverse table or column, before you change it.**
 
-Change or remove a column in Dataverse, and you often find out which apps and cloud flows used it only when they break. Flow Lineage reads an exported solution `.zip` and lists the screens and flow actions that use a table or column, without opening Power Apps.
+Change or remove a column in Dataverse, and you often find out which apps and cloud flows used it only when they break. Flow Lineage reads an exported solution `.zip` and lists the screens, flow actions and scripts that use a table or column, without opening Power Apps.
 
 It is open source and works offline on files: no Microsoft login, API or SDK.
 
@@ -39,9 +39,11 @@ Not followed:
     returns for one, component properties, and column names in strings other than those README.md lists
   flows: columns reached through variables, Compose, Parse JSON or Select results, or a whole row passed on,
     column names built at run time, and calls that do not use the Dataverse or SharePoint connector
+  scripts: names built at run time or passed in by a form, and names without "_" that are not in quotes or in
+    $select, $filter, $orderby or $expand
 ```
 
-One form field in the app and three emails in the flow use the column. `certain` means the export states the link. `possible` means a column name appears in an app formula, but the export does not tie it to this table. (`Incedent` is spelled that way in the sample.)
+One form field in the app and three emails in the flow use the column. `certain` means the export states the link. `possible` means a column name appears in an app formula or a script, but the export does not tie it to this table. (`Incedent` is spelled that way in the sample.)
 
 ## Requirements
 
@@ -96,7 +98,7 @@ The answer is the output shown above. For your own solution, export it as a `.zi
 
 | Command | Shows |
 |---|---|
-| `uv run flowlineage inventory <solution.zip>` | apps, flows and tables |
+| `uv run flowlineage inventory <solution.zip>` | apps, flows, scripts and tables |
 | `uv run flowlineage links <solution.zip>` | every link and where it was found |
 | `uv run flowlineage impact <solution.zip> <table>[.<column>]` | what uses a table or column |
 | `uv run flowlineage impact <solution.zip> <table>.<column> --logical` | the same, matching logical names only: use it when a name is ambiguous |
@@ -147,25 +149,28 @@ How to read these numbers:
 - **Four public samples are a small set.** They do not represent every company.
 - **Read and write directions in the OpenLineage export are inferred** from action names and formulas. They were not checked against labels.
 - **Flows that use SharePoint lists were only tested with made-up examples.**
+- **Scripts were only tested with made-up examples.** None of the four samples has one.
 
 ## How it works
 
 ```
-solution.zip -> reader -> apps, flows, tables -> linker -> links -+-> impact command
+solution.zip -> reader -> apps, flows, scripts, tables -> linker -> links -+-> impact command
                                                                   +-> OpenLineage events -> Marquez
 ```
 
 - `flowlineage/reader.py` reads the zip in memory, limits the unpacked size and the number of values it parses, and refuses XML with a DOCTYPE.
-- `flowlineage/linker.py` finds links from apps and flows to tables, columns, SharePoint and flows.
+- `flowlineage/linker.py` finds links from apps, flows and scripts to tables, columns, SharePoint and flows.
 - `flowlineage/impact.py` matches your table or column name and groups the links.
-- `flowlineage/openlineage.py` writes one design-time event per app and per flow. Only `certain` links are drawn. All links are listed in the job facet `flowlineage_links`.
+- `flowlineage/openlineage.py` writes one design-time event per app, flow and script. Only `certain` links are drawn. All links are listed in the job facet `flowlineage_links`.
 
 ## Limits
 
-- Input is an exported solution with canvas apps, cloud flows and Dataverse tables. Power BI, Copilot agents, desktop flows, model-driven apps and classic workflows are not read.
+- Input is an exported solution with canvas apps, cloud flows, JavaScript web resources (form scripts) and Dataverse tables. Power BI, Copilot agents, desktop flows, model-driven apps, classic workflows, compiled plug-ins and scripts inside HTML web resources are not read.
 - "No uses found" does not prove a column is safe to remove. These are not followed, and every `impact` answer says so:
   - In apps: columns named on their own inside a formula over a collection or variable, such as `Filter(colOrders, Total > 1)`; columns of what a function returns for one, such as `First(colOrders).Total`; component properties; and column names in strings, except in `DataField`, `DisplayFields`, `SearchFields` and functions such as `Search` and `SortByColumns`.
   - In flows: columns reached through variables, Compose, Parse JSON or Select results, or a whole row passed on; column names built at run time; and calls that do not use the Dataverse or SharePoint connector, such as plain HTTP requests.
+  - In scripts: names built at run time or passed in by a form, and names without `_`, such as `name`, unless they are in quotes or in `$select`, `$filter`, `$orderby` or `$expand`.
+- Every link from a script is `possible`. The script is searched as text, so a name in a comment counts, and a name that several tables have gives a link to each.
 - A gallery, form or `varX.Column` over a variable or named formula can show rows of any table, so each table with a column of that name gets a `possible` link.
 - `possible` links can be wrong, and are not drawn in the graph.
 - The graph does not draw an app calling a flow. The link is still listed.

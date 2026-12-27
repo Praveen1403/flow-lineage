@@ -1,4 +1,4 @@
-"""Read a Power Platform solution zip into apps, flows and tables.
+"""Read a Power Platform solution zip into apps, flows, scripts and tables.
 
 Standard library only and no lineage logic: Flow Escape copies this file.
 The export is untrusted, so everything is read in memory and nothing is unpacked to disk.
@@ -9,6 +9,7 @@ Assumed solution zip layout (not the unpacked-source layout of `pac solution unp
     Workflows/<name>-<GUID>.json
     environmentvariabledefinitions/<schema name>/environmentvariabledefinition.xml
                                               and environmentvariablevalues.json
+    WebResources/<name without dots and slashes><GUID>
     CanvasApps/<name>_DocumentUri.msapp      a zip:
         References/DataSources.json
         Controls/<n>.json, Components/<n>.json    formulas (InvariantScript)
@@ -220,6 +221,31 @@ def _environment_variables(zip_: _Zip, warnings: list[str]) -> list[dict]:
     return variables
 
 
+def _scripts(zip_: _Zip, root: ElementTree.Element, warnings: list[str]) -> list[dict]:
+    """JavaScript web resources. Their files have no .js in the zip, so only customizations.xml tells them apart."""
+    scripts = []
+    files = {name.lower(): name for name in zip_.entries if name.lower().startswith("webresources/")}
+    for resource in root.findall("WebResources/WebResource"):
+        path = resource.findtext("FileName", "").lstrip("/")
+        name, type_ = resource.findtext("Name") or path, resource.findtext("WebResourceType")
+        file = files.pop(path.lower(), None)
+        if type_ == "1":
+            warnings.append(f"customizations.xml: web page {name!r} is not supported, any script in it is not read")
+        if type_ != "3":
+            continue
+        if file is None:
+            warnings.append(f"customizations.xml: script {name!r} is listed but {path} is missing")
+            continue
+        text = zip_.read(file).decode("utf-8-sig", "replace")
+        if "\0" in text:
+            warnings.append(f"{file}: script {name!r} is not UTF-8 text, skipped")
+            continue
+        scripts.append({"name": name, "file": file, "text": text})
+    for file in files.values():
+        warnings.append(f"{file}: not described in customizations.xml, skipped")
+    return scripts
+
+
 def _formulas(part: dict, file: str) -> list[dict]:
     """Walk one control tree. A stack, so a deeply nested file cannot overflow Python's."""
     formulas = []
@@ -310,12 +336,13 @@ def _apps(zip_: _Zip, root: ElementTree.Element, warnings: list[str]) -> list[di
 def read_solution(source) -> dict:
     """Read a solution zip, given as a path or as bytes.
 
-    Returns {"name": str, "apps": [...], "flows": [...], "tables": [...],
+    Returns {"name": str, "apps": [...], "flows": [...], "scripts": [...], "tables": [...],
              "environment_variables": [...], "warnings": [str]}:
       app:   name, display_name, file, data_sources (dicts, each with "Name"),
              formulas [{file, control, property, formula}],
              connection_references, database_references
       flow:  id, name, file, definition, connection_references
+      script: name, file, text
       table: name (logical), display_name, entity_set_name, file,
              columns [{name, display_name, type}]
       environment variable: name (schema name), display_name, file, type (a number, as text),
@@ -362,6 +389,7 @@ def read_solution(source) -> dict:
         "name": name,
         "apps": _apps(zip_, root, warnings),
         "flows": _flows(zip_, root, warnings),
+        "scripts": _scripts(zip_, root, warnings),
         "tables": _tables(root, warnings),
         "environment_variables": _environment_variables(zip_, warnings),
         "warnings": warnings,

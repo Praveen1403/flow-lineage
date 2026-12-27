@@ -17,7 +17,7 @@ from flowlineage.openlineage import build_events
 from flowlineage.reader import ReaderError, read_solution
 from tests.test_linker import ORDERS, action, app_links, dataverse, flow_links
 from tests.test_openlineage import events, names
-from tests.test_reader import FLOW, make_solution, make_zip
+from tests.test_reader import CUSTOMIZATIONS, FLOW, make_solution, make_zip
 
 DATAVERSE = "shared_commondataserviceforapps"
 
@@ -29,7 +29,7 @@ def columns(links):
 def solution(actions=None, triggers=None, tables=()):
     flow = {"id": "1", "name": "f", "file": "f.json", "connection_references": {},
             "definition": {"triggers": triggers or {}, "actions": actions or {}}}
-    return {"name": "s", "apps": [], "flows": [flow], "tables": list(tables), "environment_variables": [], "warnings": []}
+    return {"name": "s", "apps": [], "flows": [flow], "tables": list(tables), "scripts": [], "environment_variables": [], "warnings": []}
 
 
 def table(name, shown, **cols):
@@ -243,6 +243,16 @@ class CliTest(unittest.TestCase):
             for args in (["links"], ["impact", "csa_csincident"], ["impact", "none\x1b"]):
                 with self.subTest(args):
                     self.assertNotIn("\x1b", "".join(run(args[0], path, *args[1:])[1:]))
+
+    def test_saved_output_keeps_every_name(self):
+        name = "செயலி"
+        out = io.TextIOWrapper(io.BytesIO(), encoding="cp1252")  # what Windows gives output saved to a file
+        with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(out):
+            path = Path(folder) / "in.zip"
+            path.write_bytes(make_solution(**{"customizations.xml": CUSTOMIZATIONS.replace("My App", name)}))
+            self.assertEqual(main(["inventory", str(path)]), 0)
+        out.flush()
+        self.assertIn(name, out.buffer.getvalue().decode("utf-8"))
 
     def test_warnings_reach_the_output_of_every_command(self):
         with tempfile.TemporaryDirectory() as folder:

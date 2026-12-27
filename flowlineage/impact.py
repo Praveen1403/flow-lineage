@@ -8,7 +8,9 @@ NOT_FOLLOWED = """Not followed:
   apps: columns named on their own inside a formula over a collection or variable, columns of what a function
     returns for one, component properties, and column names in strings other than those README.md lists
   flows: columns reached through variables, Compose, Parse JSON or Select results, or a whole row passed on,
-    column names built at run time, and calls that do not use the Dataverse or SharePoint connector"""
+    column names built at run time, and calls that do not use the Dataverse or SharePoint connector
+  scripts: names built at run time or passed in by a form, and names without "_" that are not in quotes or in
+    $select, $filter, $orderby or $expand"""
 # The linker's warnings that are about one table, or only about SharePoint.
 _ABOUT_TABLE = re.compile(r": (?:table|columns of) '([^']*)'(?: is| are) not described in this export, [^:]*$")
 _ABOUT_SHAREPOINT = re.compile(r": (?:the SharePoint (?:site|list) is only known|columns of a SharePoint list)[^:]*$")
@@ -102,12 +104,14 @@ def _relevant(warning: str, target: str) -> bool:
     return not table or table[1] == target
 
 
-def _group(link: dict, apps: dict, flows: dict) -> tuple[str, str]:
-    """(heading, line): the app screen or flow action, and the place inside it."""
+def _group(link: dict, apps: dict, files: dict) -> tuple[str, str]:
+    """(heading, line): the app screen, flow action or script, and the place inside it."""
     where, file = link["where"], link["file"]
     if link["kind"].startswith("flow_"):
         action, _, path = where.partition(" ")
-        return f"flow {flows.get(link['source'], link['source'])}, action {action}  [{file}]", path
+        return f"flow {files.get(link['source'], link['source'])}, action {action}  [{file}]", path
+    if link["kind"].startswith("script_"):
+        return f"script {files.get(link['source'], link['source'])}  [{file}]", where
     app = f"app {apps.get(link['source'], link['source'])}"
     if file == "References/DataSources.json":
         return f"{app}, data sources", f"{where}  [{file}]"
@@ -126,7 +130,7 @@ def impact(solution: dict, query: str, logical: bool = False) -> tuple[list[str]
     uses = [link for link in of_table if not column or link["column"] == column]
 
     apps = {a["name"]: a.get("display_name", a["name"]) for a in solution["apps"]}
-    flows = {f["file"]: f["name"] for f in solution["flows"]}
+    files = {f["file"]: f["name"] for f in solution["flows"] + solution["scripts"]}
     title = _describe(target, tables[target]["shown"])
     if column:
         title += " . " + _describe(column, tables[target]["columns"][column])
@@ -135,7 +139,7 @@ def impact(solution: dict, query: str, logical: bool = False) -> tuple[list[str]
         groups = {}
         for link in uses:
             if link["confidence"] == confidence:
-                heading, line = _group(link, apps, flows)
+                heading, line = _group(link, apps, files)
                 if link["column"] and not column:
                     line += f"  column {link['column']}"
                 groups.setdefault(heading, []).append(line)
