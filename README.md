@@ -55,7 +55,7 @@ One form field in the app and three emails in the flow use the column. `certain`
 |---|---|
 | macOS | Developed and tested here |
 | Linux | The tests run on every push, except those that need the sample files |
-| Windows | Not tested. Use [WSL 2](https://learn.microsoft.com/windows/wsl/install) and clone the project into its own file system, not under `/mnt/c` |
+| Windows | The tests run on every push, except those that need the sample files. The sample download and the `make` commands need a Unix shell, such as [WSL 2](https://learn.microsoft.com/windows/wsl/install) (not tested): clone the project into its own file system, not under `/mnt/c` |
 
 ## Quick start
 
